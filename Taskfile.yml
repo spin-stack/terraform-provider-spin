@@ -1,6 +1,7 @@
 version: '3'
 
-# The Terraform provider for Spinbox, run with `go tool task <name>`. Every workflow step is one of
+# The Terraform provider for Spinbox, run with `task <name>` (go-tools' task: `go install
+# github.com/spin-stack/go-tools/cmd/task@latest` once). Every workflow step is one of
 # these tasks or an action (taskgate), so a developer runs what CI runs; versions, bump, release,
 # lint:workflows and consumers are go-tools' common tasks, as in every spin-stack repository.
 includes:
