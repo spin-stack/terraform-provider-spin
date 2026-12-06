@@ -5,8 +5,14 @@ version: '3'
 # these tasks or an action (taskgate), so a developer runs what CI runs; versions, bump, release,
 # lint:workflows and consumers are go-tools' common tasks, as in every spin-stack repository.
 includes:
+  # Task's own binary sets no GO_TOOLS_TASKS, and an include whose taskfile is the empty string
+  # names the including directory: the root included itself, and every command under that binary
+  # was "include cycle detected" rather than a run. So the taskfile falls back to the path go-tools
+  # documents, and the include is optional because this repository has no such file: Task's own
+  # binary skips it and runs the tasks below, and the five common names are not there.
   common:
-    taskfile: '{{.GO_TOOLS_TASKS}}'
+    taskfile: '{{.GO_TOOLS_TASKS | default `.go-tools/tasks.yml`}}'
+    optional: true
     flatten: true
     vars:
       RELEASE:
