@@ -27,7 +27,7 @@ jobs:
         with:
           go-version-file: go.mod
 
-      - uses: spin-stack/go-tools@f34d3ebccad9ad8578e9c9485a09bd9d292b8446 # v20261211.02
+      - uses: spin-stack/go-tools@3e79080c591749f2f25cb27d49b80c225e793494 # v20261211.03
 
       # The tests that run a configuration need it; without it they skip, and here none may.
       - uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4 # v2.0.2

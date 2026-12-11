@@ -1,7 +1,7 @@
 package resolve
 
 import (
-	"crypto/sha256"
+	"crypto/sha512"
 	"encoding/base64"
 	"encoding/hex"
 	"encoding/json"
@@ -14,12 +14,12 @@ import (
 	"github.com/spin-stack/go-tools/catalog"
 )
 
-// sums is a test's signer: a bundle is "signed:<sha256 hex>" of the bytes it signs, and the
+// sums is a test's signer: a bundle is "signed:<sha384 hex>" of the bytes it signs, and the
 // checker takes exactly that.
 type sums struct{}
 
-func (sums) Check(bundle, sum []byte) error {
-	if string(bundle) != "signed:"+hex.EncodeToString(sum) {
+func (sums) Check(bundle []byte, sum [sha512.Size384]byte) error {
+	if string(bundle) != "signed:"+hex.EncodeToString(sum[:]) {
 		return errors.New("not signed")
 	}
 	return nil
@@ -31,7 +31,7 @@ func sign(t *testing.T, v any) catalog.Signed {
 	if err != nil {
 		t.Fatal(err)
 	}
-	s := sha256.Sum256(raw)
+	s := sha512.Sum384(raw)
 	return catalog.Signed{Statement: raw, Bundle: []byte("signed:" + hex.EncodeToString(s[:]))}
 }
 
