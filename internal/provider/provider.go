@@ -4,8 +4,8 @@ package provider
 import (
 	"context"
 	"net/http"
-	"time"
 
+	"github.com/hashicorp/go-retryablehttp"
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-framework/provider"
 	"github.com/hashicorp/terraform-plugin-framework/provider/schema"
@@ -35,7 +35,17 @@ func defaultCatalog() (resolve.Catalog, error) {
 	if err != nil {
 		return resolve.Catalog{}, err
 	}
-	return resolve.Catalog{URL: catalog.BranchURL, Client: &http.Client{Timeout: 2 * time.Minute}, Check: policy}, nil
+	return resolve.Catalog{URL: catalog.BranchURL, Client: catalogClient(), Check: policy}, nil
+}
+
+// catalogClient asks again, four times over about 15 seconds, when the catalog's host answers a 5xx
+// or a 429, or not at all: GitHub does for moments, and an apply would fail on it (fresh install run
+// 51670325279). The last answer is returned as it is, so the error names its status.
+func catalogClient() *http.Client {
+	c := retryablehttp.NewClient()
+	c.Logger = nil
+	c.ErrorHandler = retryablehttp.PassthroughErrorHandler
+	return c.StandardClient()
 }
 
 type config struct {
