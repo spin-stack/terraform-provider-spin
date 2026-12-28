@@ -13,7 +13,7 @@ require (
 	github.com/hashicorp/terraform-plugin-framework v1.19.0
 	github.com/hashicorp/terraform-plugin-go v0.31.0
 	github.com/hashicorp/terraform-plugin-testing v1.16.0
-	github.com/spin-stack/go-tools v0.20261218.1
+	github.com/spin-stack/go-tools v0.20261223.1
 )
 
 require (
